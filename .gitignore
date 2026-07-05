@@ -1,0 +1,13 @@
+# Environment variables and secrets
+.env
+
+# Private Excel data sheets
+*.xlsx
+"PH AAY Ration Card Details.xlsx"
+
+# Python virtual environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
