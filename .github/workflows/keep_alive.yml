@@ -2,8 +2,8 @@ name: Qdrant Cloud Keep Alive
 
 on:
   schedule:
-    # Runs every day at 00:00 UTC (keeps the free-tier active)
-    - cron: '0 0 * * *'
+    # Runs every Monday and Friday at 00:00 UTC (keeps the free-tier active)
+    - cron: '0 0 * * 1,5'
   workflow_dispatch: # Allows manual execution from the GitHub Actions dashboard
 
 jobs:

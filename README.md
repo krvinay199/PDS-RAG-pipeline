@@ -1,5 +1,7 @@
 # PDS RAG Pipeline
 
+[![Qdrant Cloud Keep Alive](https://github.com/krvinay199/PDS-RAG-pipeline/actions/workflows/keep_alive.yml/badge.svg)](https://github.com/krvinay199/PDS-RAG-pipeline/actions/workflows/keep_alive.yml)
+
 PDS RAG Pipeline is an enterprise Retrieval-Augmented Generation (RAG) system built to query Ration Card details securely. The system reads multi-sheet Excel files containing private beneficiary information, synchronizes them with **Qdrant Cloud Vector Database**, and allows users to chat and search policies/records using the ultra-fast **Llama 3.1 model via Groq API**.
 
 ---
