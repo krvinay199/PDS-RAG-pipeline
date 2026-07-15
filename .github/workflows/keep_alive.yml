@@ -1,0 +1,30 @@
+name: Qdrant Cloud Keep Alive
+
+on:
+  schedule:
+    # Runs every day at 00:00 UTC (keeps the free-tier active)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual execution from the GitHub Actions dashboard
+
+jobs:
+  ping-qdrant:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Qdrant Client Dependency
+        run: |
+          pip install qdrant-client
+
+      - name: Execute Keep Alive Ping
+        env:
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+        run: |
+          python keep_alive.py
